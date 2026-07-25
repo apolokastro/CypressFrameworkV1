@@ -1,13 +1,25 @@
 const loginPage = require('../pages/LoginPage')
 
 describe('Login Tests', () => {
-  it('Verifying elements on the login page', () => {
+
+  beforeEach(() => {
     cy.visit('/')
     
-    loginPage.elements.title().should('be.visible')
-    loginPage.elements.usernameInput().should('be.visible')
-    loginPage.elements.passwordInput().should('be.visible')
-    loginPage.elements.loginButton().should('be.visible')
-  })
+    cy.fixture('dataTest').as('data')
+  });
+  
+  
+  it('Verifying elements on the login page', () => {
+    loginPage.verifyTitleIsVisible()
+    loginPage.verifyUsernameInputIsVisible()
+    loginPage.verifyPasswordInputIsVisible()
+    loginPage.verifyLoginButtonIsVisible()
+  });
+
+  it('Succesfulliy login', function() {
+    loginPage.typeUsername(this.data.standard.username)
+    loginPage.typePassword(this.data.standard.password)
+    loginPage.clickLoginButton()
+  });
 
 })
