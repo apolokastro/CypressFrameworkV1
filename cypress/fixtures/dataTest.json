@@ -1,7 +1,8 @@
 {
   "standard": {
     "username": "standard_user",
-    "password": "secret_sauce"
+    "password": "secret_sauce",
+    "wrongPassword": "wrong_password"
   },
   "locked": {
     "username": "locked_out_user",

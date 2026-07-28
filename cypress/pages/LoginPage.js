@@ -4,7 +4,8 @@ class LoginPage{
         title: () => cy.get('.login_logo'),
         usernameInput: () => cy.get('#user-name'),
         passwordInput: () => cy.get('#password'),
-        loginButton: () => cy.get('#login-button')
+        loginButton: () => cy.get('#login-button'),
+        errorMessage: () => cy.get('h3[data-test="error"]')
     }
 
     //title
@@ -34,10 +35,16 @@ class LoginPage{
     verifyLoginButtonIsVisible(){
         this.elements.loginButton().should('be.visible')
     }   
-    
+
     clickLoginButton(){
         this.elements.loginButton().click()
     }
+
+    //error messages
+    verifyErrorMessageIsVisible(message){
+        this.elements.errorMessage().should('be.visible')
+        this.elements.errorMessage().should('have.text', message)
+    }   
 
 }
 

@@ -6,6 +6,7 @@ describe('Login Tests', () => {
     cy.visit('/')
     
     cy.fixture('dataTest').as('data')
+    cy.fixture('constants').as('messages')
   });
   
   
@@ -16,10 +17,17 @@ describe('Login Tests', () => {
     loginPage.verifyLoginButtonIsVisible()
   });
 
-  it('Succesfulliy login', function() {
+  it('Succesfully login', function() {
     loginPage.typeUsername(this.data.standard.username)
     loginPage.typePassword(this.data.standard.password)
     loginPage.clickLoginButton()
+  });
+
+  it('Unsuccesfully login', function() {
+    loginPage.typeUsername(this.data.standard.username)
+    loginPage.typePassword(this.data.standard.wrongPassword)
+    loginPage.clickLoginButton()
+    loginPage.verifyErrorMessageIsVisible(this.messages.errorMessages.invalidCredentials)
   });
 
 })
