@@ -1,4 +1,5 @@
 const loginPage = require('../pages/LoginPage')
+const homePage = require('../pages/HomePage')
 
 describe('Login Tests', () => {
 
@@ -10,7 +11,7 @@ describe('Login Tests', () => {
   });
   
   
-  it('Verifying elements on the login page', () => {
+  it('Verifying login page has been loaded properly', () => {
     loginPage.verifyTitleIsVisible()
     loginPage.verifyUsernameInputIsVisible()
     loginPage.verifyPasswordInputIsVisible()
@@ -21,6 +22,7 @@ describe('Login Tests', () => {
     loginPage.typeUsername(this.data.standard.username)
     loginPage.typePassword(this.data.standard.password)
     loginPage.clickLoginButton()
+    homePage.verifyAnyItemIsVisible()
   });
 
   it('Unsuccesfully login', function() {

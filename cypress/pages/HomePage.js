@@ -40,18 +40,18 @@ class HomePage {
         this.elements.menuButton().should('be.visible')
     }
 
+    //items section
     verifyAnyItemIsVisible(){
         this.elements.anyItem().should('be.visible')
     }
 
     //article item
     verifyItemNameIsVisible(item){
-        cy.get('[data-test="inventory-item-name"]').contains(item).should('be.visible')
+        this.elements.anyItem().contains(item).should('be.visible')
     }
 
     clickItemName(item){
-        //cy.contains('div', item).click()
-        cy.get('[data-test="inventory-item-name"]').contains(item).click()
+        this.elements.anyItem().contains(item).click()
     }
 
 }
